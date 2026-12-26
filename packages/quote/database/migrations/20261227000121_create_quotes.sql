@@ -1,0 +1,23 @@
+CREATE TABLE `quotes` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `subject` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `billing_address` json DEFAULT NULL,
+  `shipping_address` json DEFAULT NULL,
+  `discount_percent` decimal(12,4) DEFAULT '0.0000',
+  `discount_amount` decimal(12,4) DEFAULT NULL,
+  `tax_amount` decimal(12,4) DEFAULT NULL,
+  `adjustment_amount` decimal(12,4) DEFAULT NULL,
+  `sub_total` decimal(12,4) DEFAULT NULL,
+  `grand_total` decimal(12,4) DEFAULT NULL,
+  `expired_at` datetime DEFAULT NULL,
+  `person_id` int unsigned NOT NULL,
+  `user_id` int unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `quotes_person_id_foreign` (`person_id`),
+  KEY `quotes_user_id_foreign` (`user_id`),
+  CONSTRAINT `quotes_person_id_foreign` FOREIGN KEY (`person_id`) REFERENCES `persons` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `quotes_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

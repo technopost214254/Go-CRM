@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+/tmp/
+/storage/
+/mahi-go-crm
+.DS_Store
+
+/node_modules/
+/public/build/
+/dist/

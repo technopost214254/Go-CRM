@@ -1,0 +1,22 @@
+CREATE TABLE `imports` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `state` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `process_in_queue` tinyint(1) NOT NULL DEFAULT '1',
+  `type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `action` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `validation_strategy` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `allowed_errors` int NOT NULL DEFAULT '0',
+  `processed_rows_count` int NOT NULL DEFAULT '0',
+  `invalid_rows_count` int NOT NULL DEFAULT '0',
+  `errors_count` int NOT NULL DEFAULT '0',
+  `errors` json DEFAULT NULL,
+  `field_separator` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `file_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `error_file_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `summary` json DEFAULT NULL,
+  `started_at` datetime DEFAULT NULL,
+  `completed_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

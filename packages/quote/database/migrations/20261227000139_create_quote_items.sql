@@ -1,0 +1,20 @@
+CREATE TABLE `quote_items` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `sku` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `quantity` int DEFAULT '0',
+  `price` decimal(12,4) NOT NULL DEFAULT '0.0000',
+  `coupon_code` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `discount_percent` decimal(12,4) DEFAULT '0.0000',
+  `discount_amount` decimal(12,4) DEFAULT '0.0000',
+  `tax_percent` decimal(12,4) DEFAULT '0.0000',
+  `tax_amount` decimal(12,4) DEFAULT '0.0000',
+  `total` decimal(12,4) NOT NULL DEFAULT '0.0000',
+  `product_id` int unsigned NOT NULL,
+  `quote_id` int unsigned NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `quote_items_quote_id_foreign` (`quote_id`),
+  CONSTRAINT `quote_items_quote_id_foreign` FOREIGN KEY (`quote_id`) REFERENCES `quotes` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

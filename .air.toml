@@ -1,0 +1,13 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -o ./tmp/mahi-go-crm ."
+entrypoint = ["./tmp/mahi-go-crm"]
+include_ext = ["go", "mod", "sum", "tmpl", "html", "sql"]
+exclude_dir = ["tmp", "storage", "vendor", "node_modules", ".git"]
+exclude_regex = ["_test.go$"]
+delay = 300
+stop_on_error = true
+send_interrupt = true
+kill_delay = "500ms"
